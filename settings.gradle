@@ -1,0 +1,18 @@
+pluginManagement {
+	repositories {
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		maven { url = 'https://plugins.gradle.org/m2/' }
+		gradlePluginPortal()
+	}
+}
+
+// Should match your modid
+rootProject.name = 'ai-companion'
+dependencyResolutionManagement {
+	repositories {
+		maven { url = 'https://plugins.gradle.org/m2/' }
+	}
+}

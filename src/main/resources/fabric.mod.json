@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "aicompanion",
+  "version": "${version}",
+  "name": "AI Companion",
+  "description": "A tiny AI puppy companion that follows you, talks with you by voice and helps you play. Runs on your own free Groq API key. Client-side only.",
+  "authors": [
+    "sadbonker"
+  ],
+  "license": "MIT",
+  "icon": "assets/aicompanion/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.aicompanion.AiCompanionClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "aicompanion.mixins.json"
+  ]
+}
