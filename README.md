@@ -11,6 +11,10 @@ His name is **Bonky**, and he's a baby version of the YouTuber sadbonker.
 - **Donut SMP aware:** on donutsmp.net he knows how the server's economy works.
 - **Flashback support:** he's recorded into your replays, and you can make him look at the camera with `K`.
 
+## Download
+
+**[Download ai-companion-1.0.0.jar](https://github.com/babnaaab/aicompanion/raw/main/download/ai-companion-1.0.0.jar)** (Minecraft Java 26.3, Fabric)
+
 ## What you need
 
 - Minecraft Java 26.3 with [Fabric Loader](https://fabricmc.net/) and [Fabric API](https://modrinth.com/mod/fabric-api)
@@ -18,7 +22,7 @@ His name is **Bonky**, and he's a baby version of the YouTuber sadbonker.
 
 ## Setup
 
-1. Put `ai-companion-1.0.0.jar` and Fabric API in your `mods` folder.
+1. [Download the mod](https://github.com/babnaaab/aicompanion/raw/main/download/ai-companion-1.0.0.jar) and put it in your `mods` folder, together with [Fabric API](https://modrinth.com/mod/fabric-api).
 2. Get a free key: sign in at [console.groq.com/keys](https://console.groq.com/keys) and click **Create API Key**.
 3. Join a world and type `@ai key <your groq key>`. He tests it right away.
 4. Hold your push-to-talk key (the side mouse button by default) and say hi.
