@@ -113,7 +113,7 @@ public final class VoiceInput {
 				.header("Content-Type", "multipart/form-data; boundary=" + boundary)
 				.POST(HttpRequest.BodyPublishers.ofByteArray(body.toByteArray()));
 		if (!cfg.hasKey()) return CompletableFuture.failedFuture(new IllegalStateException("no Groq API key yet"));
-		rb.header("Authorization", "Bearer " + cfg.groqApiKey.trim());
+		rb.header("Authorization", "Bearer " + cfg.key());
 		HttpRequest req = rb.build();
 		return http.sendAsync(req, HttpResponse.BodyHandlers.ofString()).thenApply(resp -> {
 			if (resp.statusCode() / 100 != 2) {

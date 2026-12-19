@@ -93,7 +93,7 @@ public final class VoiceOutput {
 		HttpRequest req = HttpRequest.newBuilder(URI.create(cfg.ttsEndpoint))
 				.timeout(Duration.ofSeconds(30))
 				.header("Content-Type", "application/json")
-				.header("Authorization", "Bearer " + cfg.groqApiKey.trim())
+				.header("Authorization", "Bearer " + cfg.key())
 				.POST(HttpRequest.BodyPublishers.ofString(body.toString()))
 				.build();
 		return http.sendAsync(req, HttpResponse.BodyHandlers.ofByteArray()).thenCompose(resp -> {

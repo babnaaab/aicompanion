@@ -271,7 +271,7 @@ public final class AiClient {
 		HttpRequest req = HttpRequest.newBuilder(URI.create(cfg.groqEndpoint))
 				.timeout(timeout)
 				.header("Content-Type", "application/json")
-				.header("Authorization", "Bearer " + cfg.groqApiKey.trim())
+				.header("Authorization", "Bearer " + cfg.key())
 				.POST(HttpRequest.BodyPublishers.ofString(body.toString()))
 				.build();
 		return http.sendAsync(req, HttpResponse.BodyHandlers.ofString());

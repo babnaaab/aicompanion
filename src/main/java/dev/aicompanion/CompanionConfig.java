@@ -33,7 +33,7 @@ public final class CompanionConfig {
 	public int scanRadius = 32;
 
 	public boolean hasKey() {
-		return groqApiKey != null && !groqApiKey.isBlank();
+		return !key().isEmpty();
 	}
 
 	/** Immersive (for recording): no "Listening / Transcribing / thinking" box and no chat lines for the conversation. */
@@ -109,5 +109,15 @@ public final class CompanionConfig {
 		} catch (Exception e) {
 			AiCompanionClient.LOG.warn("Could not save config", e);
 		}
+	}
+
+	/** The key without the stray characters people paste around it, like the brackets from "@ai key <key>". */
+	public String key() {
+		return cleanKey(groqApiKey);
+	}
+
+	public static String cleanKey(String k) {
+		if (k == null) return "";
+		return k.replaceAll("[\\s<>\"'`\\[\\](){}]", "");
 	}
 }

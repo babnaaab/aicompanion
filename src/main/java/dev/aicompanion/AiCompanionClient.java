@@ -149,7 +149,7 @@ public final class AiCompanionClient implements ClientModInitializer {
 				String p = config.chatPrefix;
 				say(client.player, Component.literal("[" + config.name + "] Hi! I need a free Groq key to think, talk and hear you:\n"
 						+ "1. Go to console.groq.com/keys and make a key (free account).\n"
-						+ "2. Type in chat: " + p + " key <your key>\n"
+						+ "2. Type in chat: " + p + " key gsk_... (paste the whole key, without < >)\n"
 						+ "Then hold your push-to-talk key (Options > Controls) to talk to me, or type " + p + " <message>.")
 						.withStyle(ChatFormatting.YELLOW));
 			});
@@ -327,7 +327,7 @@ public final class AiCompanionClient implements ClientModInitializer {
 
 		if (text.isEmpty() || lower.equals("help")) {
 			say(player, Component.literal("Talk: " + p + " <message>, or hold your push-to-talk key (Options > Controls).\n"
-					+ p + " key <groq key>  |  " + p + " groq test  |  " + p + " status  |  " + p + " reset  |  " + p + " reload\n"
+					+ p + " key gsk_...  |  " + p + " groq test  |  " + p + " status  |  " + p + " reset  |  " + p + " reload\n"
 					+ p + " name <name>  |  " + p + " personality <description>  |  " + p + " proactive on/off  |  " + p + " donut on/off/auto\n"
 					+ p + " remember <fact>  |  " + p + " forget <text>  |  " + p + " place <name>  |  " + p + " memory  |  " + p + " wipe memory\n"
 					+ p + " voice on/off/<autumn|diana|hannah|austin|daniel|troy>  |  " + p + " pitch <number>  |  " + p + " mic on/off\n"
@@ -407,7 +407,7 @@ public final class AiCompanionClient implements ClientModInitializer {
 			String la = arg.toLowerCase(java.util.Locale.ROOT);
 			if (arg.isEmpty() || la.equals("test")) {
 				if (!config.hasKey()) {
-					say(player, gray("No Groq key yet. Get a free one at console.groq.com/keys, then type: " + p + " key <key>"));
+					say(player, gray("No Groq key yet. Get a free one at console.groq.com/keys, then type: " + p + " key gsk_..."));
 					return;
 				}
 				say(player, gray("Testing Groq..."));
@@ -420,7 +420,8 @@ public final class AiCompanionClient implements ClientModInitializer {
 				say(player, gray("Groq model: " + config.groqModel));
 				return;
 			}
-			if (la.startsWith("gsk_") || arg.length() > 30) {
+			if (CompanionConfig.cleanKey(arg).startsWith("gsk_") || arg.length() > 30) {
+				arg = CompanionConfig.cleanKey(arg);
 				config.groqApiKey = arg;
 				config.save();
 				ai.reset();
@@ -428,7 +429,7 @@ public final class AiCompanionClient implements ClientModInitializer {
 				ai.testGroq(config).thenAccept(r -> mc.execute(() -> say(player, gray(r))));
 				return;
 			}
-			say(player, gray(p + " key <key>  |  " + p + " groq test  |  " + p + " groq model <id>"));
+			say(player, gray(p + " key gsk_...  |  " + p + " groq test  |  " + p + " groq model <id>"));
 			return;
 		}
 		if (lower.equals("immersive") || lower.startsWith("immersive ")) {

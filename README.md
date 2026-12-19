@@ -13,7 +13,7 @@ His name is **Bonky**, and he's a baby version of the YouTuber sadbonker.
 
 ## Download
 
-**[Download ai-companion-1.0.0.jar](https://github.com/babnaaab/aicompanion/raw/main/download/ai-companion-1.0.0.jar)** (Minecraft Java 26.3, Fabric)
+**[Download ai-companion-1.0.1.jar](https://github.com/babnaaab/aicompanion/raw/main/download/ai-companion-1.0.1.jar)** (Minecraft Java 26.3, Fabric)
 
 ## What you need
 
@@ -22,9 +22,9 @@ His name is **Bonky**, and he's a baby version of the YouTuber sadbonker.
 
 ## Setup
 
-1. [Download the mod](https://github.com/babnaaab/aicompanion/raw/main/download/ai-companion-1.0.0.jar) and put it in your `mods` folder, together with [Fabric API](https://modrinth.com/mod/fabric-api).
+1. [Download the mod](https://github.com/babnaaab/aicompanion/raw/main/download/ai-companion-1.0.1.jar) and put it in your `mods` folder, together with [Fabric API](https://modrinth.com/mod/fabric-api).
 2. Get a free key: sign in at [console.groq.com/keys](https://console.groq.com/keys) and click **Create API Key**.
-3. Join a world and type `@ai key <your groq key>`. He tests it right away.
+3. Join a world and type `@ai key` followed by your key, e.g. `@ai key gsk_abc123...`. Paste the whole key **without** `<` `>` around it. He tests it right away.
 4. Hold your push-to-talk key (the side mouse button by default) and say hi.
 
 > **Never show your key on stream or in a video.** If it leaks, delete it on the Groq page and make a new one.
@@ -49,7 +49,7 @@ Everything is typed in chat and starts with `@ai`. Anything that isn't a command
 |---|---|
 | `@ai <message>` | Talk to him by typing |
 | `@ai help` | Shows all commands in game |
-| `@ai key <key>` | Saves your Groq key and tests it |
+| `@ai key gsk_...` | Saves your Groq key and tests it (paste the key itself, no `< >`) |
 | `@ai groq test` | Checks that your key works |
 | `@ai status` | Shows your settings, voice, mic, push-to-talk key and the last error, if any |
 
@@ -119,6 +119,16 @@ He can't mine, build, fight, carry items or open chests. He's a tiny puppy.
 
 On Groq's free tier, his voice is limited to about 100 lines a day (after that he types), and replies to about 2 a minute.
 Hearing you has plenty of room.
+
+## Troubleshooting
+
+**"the Groq API key is wrong or expired"**
+- Copy the key again from [console.groq.com/keys](https://console.groq.com/keys). It starts with `gsk_` and is only shown once when you create it; if you lost it, make a new one.
+- Paste the whole key, with nothing around it: `@ai key gsk_...`.
+- Check that you didn't delete the key on the Groq page.
+
+**He stopped talking out loud**
+Groq's free voice limit is about 100 lines a day. He keeps typing until it resets.
 
 ## Building
 
